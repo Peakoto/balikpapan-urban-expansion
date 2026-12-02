@@ -2,7 +2,7 @@
 A QGIS plugin to see the urban expansion in Balikpapan, East Kalimantan between the year 2000 to 2025
 
 PLUGINS
-1. Historical Built-up Development:
+1. Historical Built-up Development\n
 Compare GHSL built-up surfaces across six years.
 
 3. Urban Expansion Detection:
