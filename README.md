@@ -18,7 +18,7 @@ visualize land-use categories and their spatial distribution.
 examine expansion in relation to roads, buildings and land use.
 
 
-#How to setup and access the python codes:
+# How to setup and access the python codes:
 
 1. Open the active profile folder: In QGIS, click Settings > User Profiles > Open Active Profile Folder in the top menu bar.
 
