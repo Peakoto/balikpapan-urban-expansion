@@ -18,6 +18,9 @@ visualize land-use categories and their spatial distribution.
 examine expansion in relation to roads, buildings and land use.
 
 How to setup and access the python codes:
+
 • Open the active profile folder: In QGIS, click Settings > User Profiles > Open Active Profile Folder in the top menu bar.
+
 • Navigate to plugins: Once File Explorer opens your profile folder (usually named default), double-click the python folder, then open the plugins folder.
+
 • %APPDATA%\QGIS\QGIS3\profiles\default\python\plugins\ <- there you should put the folder
