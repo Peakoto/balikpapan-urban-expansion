@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>QGIS Plugin Builder &#8212; QGIS Plugin Builder 3.6.0 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/pyramid.css?v=424f8d56" />
+    <script src="_static/documentation_options.js?v=5349f462"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Neuton&amp;subset=latin" type="text/css" media="screen" charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nobile:regular,italic,bold,bolditalic&amp;subset=latin" type="text/css" media="screen" charset="utf-8" />
+<!--[if lte IE 6]>
+<link rel="stylesheet" href="_static/ie6.css" type="text/css" media="screen" charset="utf-8" />
+<![endif]-->
+
+  </head><body>
+
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">QGIS Plugin Builder 3.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">QGIS Plugin Builder</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="qgis-plugin-builder">
+<h1>QGIS Plugin Builder<a class="headerlink" href="#qgis-plugin-builder" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+<section id="concepts">
+<span id="index-0"></span><h1>Concepts<a class="headerlink" href="#concepts" title="Link to this heading">¶</a></h1>
+<p>Plugin Builder provides you a working template from which you can create
+your own plugin.</p>
+<p>The steps to using Plugin Builder are fairly simple:</p>
+<ol class="arabic simple">
+<li><p>Open the Plugin Builder from within QGIS</p></li>
+<li><p>Fill out the required information for the selected plugin template, working your way through each step</p></li>
+<li><p>Designate where to store your new plugin</p></li>
+<li><p>Install the plugin using <code class="docutils literal notranslate"><span class="pre">pb_tool</span> <span class="pre">deploy</span></code></p></li>
+<li><p>Test it</p></li>
+</ol>
+</section>
+<section id="running-plugin-builder">
+<span id="index-1"></span><h1>Running Plugin Builder<a class="headerlink" href="#running-plugin-builder" title="Link to this heading">¶</a></h1>
+<p>When you run Plugin Builder you will see a dialog with text fields. Each text
+field contains a hint inside it in greyed out text that will disappear when
+you start typing text into it. There is also a tooltip containing help
+information that will appear when you hover over each text field:</p>
+<img alt="_images/wizard_required_info.png" src="_images/wizard_required_info.png" />
+<p>The descriptions give you a hint about what is required for each field. The
+following sections describe the required and optional parameters in greater
+detail.</p>
+<section id="plugin-name-and-required-information">
+<span id="index-2"></span><h2>Plugin name and required information<a class="headerlink" href="#plugin-name-and-required-information" title="Link to this heading">¶</a></h2>
+<dl class="simple">
+<dt><strong>Class name</strong></dt><dd><p>This is the name that will be used to create the Python class for
+your plugin. The name should be in CamelCase with no spaces. Plugin Builder
+will accept an all lower case class name but this should be avoided since it
+isn’t in line with Python coding style. Examples of valid class names are:</p>
+<ul class="simple">
+<li><p>MyPlugin</p></li>
+<li><p>PluginBuilder</p></li>
+<li><p>ScriptRunner</p></li>
+</ul>
+</dd>
+<dt><strong>Module name</strong></dt><dd><p>This is the name that will be used to create the Python module (
+file) for your plugin. The name should be in lowercase with words separated
+using underscores. Plugin Builder will accept any case module name but
+this should be avoided since it isn’t in line with Python coding style.
+Examples of valid module names are:</p>
+<ul class="simple">
+<li><p>detect_features</p></li>
+<li><p>detector</p></li>
+</ul>
+</dd>
+<dt><strong>Plugin name</strong></dt><dd><p>This is a title for your plugin and will be displayed in the
+QGIS plugin manager and the plugin installer. It will also be used as the
+menu name that appears in the QGIS Plugin menu. You can use the Class name,
+or make it more readable. Some examples:</p>
+<ul class="simple">
+<li><p>My Plugin</p></li>
+<li><p>Plugin Builder</p></li>
+<li><p>ScriptRunner</p></li>
+</ul>
+</dd>
+<dt><strong>Description</strong></dt><dd><p>This is a one line description of the plugin’s function and is
+displayed in both the Plugin Manager and Plugin Installer. Keep it short
+yet descriptive so the purpose of the plugin can be easily determined.</p>
+</dd>
+<dt><strong>Version number</strong></dt><dd><p>This is the version number of your plugin. Plugin Builder suggests <code class="docutils literal notranslate"><span class="pre">0.1</span></code>,
+but you can start with any numeric version that has at least two parts, such
+as <code class="docutils literal notranslate"><span class="pre">1.0</span></code> or <code class="docutils literal notranslate"><span class="pre">1.0.0</span></code>. The Plugin Installer uses the
+version number to identify which plugins you have installed are upgradeable so
+it is important to increment it as you release new versions.</p>
+</dd>
+<dt><strong>Minimum QGIS version</strong></dt><dd><p>This is the minimum version of QGIS required for your
+plugin to work. If your plugin uses features only present in a newer version,
+be sure to set this field accordingly to prevent problems for those running
+older versions. Plugin Builder defaults this field to 4.0.</p>
+</dd>
+<dt><strong>Maximum QGIS version</strong></dt><dd><p>This is the maximum version of QGIS your plugin is tested and known to work
+with. Plugin Builder defaults this field to 4.99, which effectively means
+“no upper limit within the QGIS 4.x series”. Only lower this value if you
+know your plugin is incompatible with newer QGIS releases.</p>
+</dd>
+<dt><strong>Author/Company</strong></dt><dd><p>Put your name or company name here—this information is used
+in writing the copyright statement in the source files of your plugin, as well
+as being displayed in the Plugin Installer and on the
+<a class="reference external" href="http://plugins.qgis.org/plugins">QGIS plugin repository</a>.</p>
+</dd>
+<dt><strong>Email address</strong></dt><dd><p>Put an address where users of your plugin can contact you.
+This information is written to the copyright header of your source files and
+also displayed on the QGIS plugin repository listing for your plugin.</p>
+</dd>
+</dl>
+</section>
+<section id="about">
+<span id="index-3"></span><h2>About<a class="headerlink" href="#about" title="Link to this heading">¶</a></h2>
+<img alt="_images/wizard_about.png" src="_images/wizard_about.png" />
+<dl>
+<dt><strong>About</strong></dt><dd><p>This is a long line description of the plugin’s function (purpose, function,
+requirements, etc.).</p>
+<p>This field is required.</p>
+</dd>
+</dl>
+</section>
+<section id="template-specific-parameters">
+<h2>Template specific parameters<a class="headerlink" href="#template-specific-parameters" title="Link to this heading">¶</a></h2>
+<img alt="_images/wizard_template.png" src="_images/wizard_template.png" />
+<dl>
+<dt><strong>Template</strong></dt><dd><p>Choose which type of plugin you want to create.</p>
+<p>There are currently three templates available:</p>
+<ul class="simple">
+<li><p>Tool button with dialog</p></li>
+<li><p>Tool button with dock widget</p></li>
+<li><p>Processing provider</p></li>
+</ul>
+</dd>
+</dl>
+<p>For the default template “Tool button with dialog” you get the following
+parameter fields:</p>
+<dl>
+<dt><strong>Text for the menu item</strong></dt><dd><p>This is the text that will appear in the menu.
+In the example below, the plugin name is Frog Pond and the text for the menu
+item is displayed to the right of it:</p>
+<img alt="_images/plugin_menu.png" class="align-center" src="_images/plugin_menu.png" />
+<p>In general you shouldn’t use the same text for the plugin name and the menu
+item; if you do your menu will look like this:</p>
+<img alt="_images/redundant_menu.png" class="align-center" src="_images/redundant_menu.png" />
+</dd>
+<dt><strong>Menu</strong></dt><dd><p>Choose an appropriate location for your plugin’s menu based on its main
+functionality. This will place your menu under one of the following main
+menus:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Plugins</p></li>
+<li><p>Database</p></li>
+<li><p>Raster</p></li>
+<li><p>Vector</p></li>
+<li><p>Web</p></li>
+</ul>
+</div></blockquote>
+<p>If none of the specific categories apply (Database, Raster, Vector, Web), choose <em>Plugins</em>.
+Your choice is also written to the <em>category</em> field in metadata.txt.</p>
+</dd>
+</dl>
+<p>The “Tool button with dock widget” template has the same fields, plus an
+option to tabify the dock widget with any existing dock widgets.</p>
+<p>For the “Processing provider” template you get these fields instead:</p>
+<dl class="simple">
+<dt><strong>Provider name</strong></dt><dd><p>The short name of your Processing provider. It is used as the provider’s
+<code class="docutils literal notranslate"><span class="pre">id()</span></code>, which also prefixes your algorithm ids (<code class="docutils literal notranslate"><span class="pre">provider:algorithm</span></code>),
+so keep it short, lowercase and free of spaces, e.g. <code class="docutils literal notranslate"><span class="pre">myprovider</span></code>.</p>
+</dd>
+<dt><strong>Provider description</strong></dt><dd><p>The provider’s full name, shown in the Processing toolbox.</p>
+</dd>
+<dt><strong>Algorithm name</strong></dt><dd><p>The name of the example algorithm, used as its <code class="docutils literal notranslate"><span class="pre">name()</span></code>. Like the
+provider name, it should be lowercase with no spaces, e.g. <code class="docutils literal notranslate"><span class="pre">copylayer</span></code>.</p>
+</dd>
+<dt><strong>Algorithm group</strong></dt><dd><p>The id of the group the example algorithm appears under in the toolbox.</p>
+</dd>
+</dl>
+<p>The generated provider and algorithm use the plugin’s <code class="docutils literal notranslate"><span class="pre">icon.png</span></code> as their
+toolbox icon, and the algorithm’s <strong>Help</strong> button opens your plugin’s built
+help (see <a class="reference internal" href="#documenting-your-plugin">Documenting your Plugin</a>).</p>
+</section>
+<section id="additional-components">
+<h2>Additional components<a class="headerlink" href="#additional-components" title="Link to this heading">¶</a></h2>
+<p>The Plugin Builder addes several additional components to your plugin, which are
+recommended, but not strictly required.</p>
+<img alt="_images/wizard_helpers.png" src="_images/wizard_helpers.png" />
+<dl>
+<dt><strong>Internationalization</strong></dt><dd><p>A stub for adding translated texts to your plugin.</p>
+</dd>
+<dt><strong>Help</strong></dt><dd><p>Creates a <a class="reference external" href="http://sphinx-doc.org">Sphinx</a> template for generating a HTML help.
+See <a class="reference internal" href="#documenting-your-plugin">Documenting your Plugin</a> for more information.</p>
+</dd>
+<dt><strong>Unit tests</strong></dt><dd><p>Creates a basic set of unit tests for your plugin.
+See <a class="reference internal" href="#running-the-unit-tests">Running the Unit Tests</a> for more information.</p>
+</dd>
+<dt><strong>Makefile</strong></dt><dd><p>Adds a Makefile for building your plugin with GNU make.
+See <a class="reference internal" href="#using-the-makefile">Using the Makefile</a> for more information.</p>
+</dd>
+<dt><strong>pb_tool</strong></dt><dd><p>Generates a configuration for <em>pb_tool</em>, a Python command line tool for compiling
+and deploying QGIS plugins on Linux, Mac OS X, and Windows.</p>
+<p>It is <strong>strongly recommended</strong> that you use <code class="docutils literal notranslate"><span class="pre">pb_tool</span></code> rather than <code class="docutils literal notranslate"><span class="pre">make</span></code> for building and deploying your plugins.</p>
+<p>See <a class="reference internal" href="#using-pb-tool">Using pb_tool</a> for more information.</p>
+</dd>
+<dt><strong>qgis-plugin-ci (GitHub Actions release workflow)</strong></dt><dd><p>Generates a <code class="docutils literal notranslate"><span class="pre">.github/workflows/release.yml</span></code> that publishes your plugin to the
+QGIS plugin repository automatically when you create a GitHub Release.
+Selecting this option also generates a <code class="docutils literal notranslate"><span class="pre">.qgis-plugin-ci</span></code> configuration file.</p>
+<p>See <a class="reference internal" href="#ci-cd-configuration">CI/CD Configuration</a> for the required setup steps.</p>
+</dd>
+<dt><strong>qgis-plugin-ci (GitLab CI release pipeline)</strong></dt><dd><p>Generates a <code class="docutils literal notranslate"><span class="pre">.gitlab-ci.yml</span></code> that publishes your plugin to the QGIS plugin
+repository automatically when you push a git tag.
+Selecting this option also generates a <code class="docutils literal notranslate"><span class="pre">.qgis-plugin-ci</span></code> configuration file.</p>
+<p>See <a class="reference internal" href="#ci-cd-configuration">CI/CD Configuration</a> for the required setup steps.</p>
+</dd>
+</dl>
+</section>
+<section id="publication-information">
+<h2>Publication information<a class="headerlink" href="#publication-information" title="Link to this heading">¶</a></h2>
+<p>There are several fields that you should seriously
+consider completing when publishing a new plugin. This will help ensure your
+plugin is accepted and users can be successful using it.</p>
+<img alt="_images/wizard_publication_info.png" src="_images/wizard_publication_info.png" />
+<dl>
+<dt><strong>Bug tracker</strong></dt><dd><p>A URL pointing to the bug/issue tracker for your plugin. You can
+create a project with issue tracking for your plugin(s) at
+<a class="reference external" href="https://github.com">GitHub</a> or <a class="reference external" href="https://gitlab.com">GitLab</a>.</p>
+</dd>
+<dt><strong>Home page</strong></dt><dd><p>The URL of the home page for your plugin. This can be the same as
+the project page you create on github.com, gitlab.com, or a site of your own.</p>
+</dd>
+<dt><strong>Repository</strong></dt><dd><p>The URL of the source code repository for your plugin. This allows others
+submit patches and improvements for your approval, as well as providing you
+with the benefit of source code control. Consider using <a class="reference external" href="https://github.com">GitHub</a>
+or <a class="reference external" href="https://gitlab.com">GitLab</a> to store your code.</p>
+</dd>
+<dt><strong>Tags</strong></dt><dd><p>Tags are a comma separated list of keywords describing the function(s)
+of your plugin. You can enter your own or select from a list of tags by
+clicking the button to the right of the “Tags” field.</p>
+<p>You can create a <strong>customized list of tags</strong> to use instead of the standard
+set by creating a plain text file named <em>.plugin_tags.txt</em> in your home
+directory. The file should contain a single tag per line. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">composer</span>
+<span class="n">csv</span>
+<span class="n">database</span>
+</pre></div>
+</div>
+</dd>
+<dt><strong>Experimental</strong></dt><dd><p>Check this box if your plugin is considered experimental,
+meaning it is either incomplete or may cause unintended consequences. This
+allows users to filter out experimental plugins in the Plugin Installer if
+they choose not to live on the bleeding edge.</p>
+</dd>
+</dl>
+</section>
+<section id="ci-cd-configuration">
+<h2>CI/CD Configuration<a class="headerlink" href="#ci-cd-configuration" title="Link to this heading">¶</a></h2>
+<p>If you selected either CI/CD option on the additional components page, an extra
+step collects the information needed to configure the release automation.
+You can select GitHub Actions, GitLab CI, or both.</p>
+<img alt="_images/wizard_ci.png" src="_images/wizard_ci.png" />
+<dl class="simple">
+<dt><strong>GitHub organisation</strong></dt><dd><p>Your GitHub organisation or username (e.g. <code class="docutils literal notranslate"><span class="pre">myorg</span></code>). Required when the
+<strong>GitHub Actions</strong> option is checked. Used in the generated
+<code class="docutils literal notranslate"><span class="pre">.qgis-plugin-ci</span></code> configuration file.</p>
+</dd>
+<dt><strong>Project slug</strong></dt><dd><p>The repository name on your chosen platform (e.g. <code class="docutils literal notranslate"><span class="pre">my-plugin</span></code>). If your
+repository URL is a standard GitHub or GitLab URL, this field is
+pre-filled automatically.</p>
+</dd>
+<dt><strong>GitLab namespace</strong></dt><dd><p>Your GitLab group or username (e.g. <code class="docutils literal notranslate"><span class="pre">mygroup</span></code>). Required when the
+<strong>GitLab CI</strong> option is checked. Used in the generated
+<code class="docutils literal notranslate"><span class="pre">.qgis-plugin-ci</span></code> configuration file.</p>
+</dd>
+</dl>
+<section id="generated-files">
+<h3>Generated files<a class="headerlink" href="#generated-files" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Files generated</p></th>
+<th class="head"><p>Trigger</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GitHub Actions</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.github/workflows/release.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">.qgis-plugin-ci</span></code>, <code class="docutils literal notranslate"><span class="pre">.gitattributes</span></code></p></td>
+<td><p>Create a GitHub Release</p></td>
+</tr>
+<tr class="row-odd"><td><p>GitLab CI</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.gitlab-ci.yml</span></code>, <code class="docutils literal notranslate"><span class="pre">.qgis-plugin-ci</span></code>, <code class="docutils literal notranslate"><span class="pre">.gitattributes</span></code></p></td>
+<td><p>Push a git tag (e.g. <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">tag</span> <span class="pre">v1.0</span> <span class="pre">&amp;&amp;</span> <span class="pre">git</span> <span class="pre">push</span> <span class="pre">--tags</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Both</p></td>
+<td><p>All of the above (single <code class="docutils literal notranslate"><span class="pre">.qgis-plugin-ci</span></code> with both slugs)</p></td>
+<td><p>Either trigger above</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The token API requires your plugin to already exist on plugins.qgis.org.
+Upload your first release manually using <code class="docutils literal notranslate"><span class="pre">OSGEO_USER</span></code> and <code class="docutils literal notranslate"><span class="pre">OSGEO_PASSWORD</span></code>
+(see the alternative below), then switch to token auth for subsequent releases.</p>
+<p>Once your plugin is registered, create a plugin-specific token at
+<code class="docutils literal notranslate"><span class="pre">https://plugins.qgis.org/plugins/&lt;package_name&gt;/tokens/create/</span></code>
+and add it as <code class="docutils literal notranslate"><span class="pre">QGIS_PLUGIN_TOKEN</span></code>:</p>
+<ul class="simple">
+<li><p><strong>GitHub</strong> — Settings → Secrets and variables → Actions → New repository secret</p></li>
+<li><p><strong>GitLab</strong> — Settings → CI/CD → Variables → Add variable</p></li>
+</ul>
+<p><strong>Alternative:</strong> replace <code class="docutils literal notranslate"><span class="pre">--qgis-token</span> <span class="pre">$QGIS_PLUGIN_TOKEN</span></code> in the generated
+workflow file with <code class="docutils literal notranslate"><span class="pre">--osgeo-username</span> <span class="pre">$OSGEO_USER</span> <span class="pre">--osgeo-password</span> <span class="pre">$OSGEO_PASSWORD</span></code>
+and add those secrets instead.</p>
+</div>
+</section>
+</section>
+</section>
+<section id="generating">
+<h1>Generating<a class="headerlink" href="#generating" title="Link to this heading">¶</a></h1>
+<img alt="_images/generating.png" src="_images/generating.png" />
+<p>Choose the location for your generated plugin. Once you select the directory,
+the complete path for your plugin is displayed: a new folder named after your
+module name, inside the directory you chose.</p>
+<p>Plugin Builder never overwrites an existing plugin. If that folder already
+exists, the path is shown in red and <strong>Generate</strong> is refused. Choose another
+directory, or go back and change the module name.</p>
+<p>Plugin Builder doesn’t compile any resource files; see <a class="reference internal" href="#resource-files">Resource files</a> if
+you want to use Qt’s resource system.</p>
+</section>
+<section id="results">
+<h1>Results<a class="headerlink" href="#results" title="Link to this heading">¶</a></h1>
+<p>Once generated, Plugin Builder displays the results:</p>
+<img alt="_images/plugin_results.png" src="_images/plugin_results.png" />
+<p>The results dialog tells you where your plugin was saved, the location of your
+QGIS plugin directory, and what to do next. This same information is contained
+in the <code class="docutils literal notranslate"><span class="pre">README.html</span></code> and <code class="docutils literal notranslate"><span class="pre">README.txt</span></code> files in your generated plugin
+directory.</p>
+</section>
+<section id="resource-files">
+<span id="index-5"></span><span id="index-4"></span><h1>Resource files<a class="headerlink" href="#resource-files" title="Link to this heading">¶</a></h1>
+<p id="index-6">Resource files (<code class="docutils literal notranslate"><span class="pre">*.qrc</span></code>) define media assets such as icons and images used
+in your plugin. Compiling a resource file is <strong>optional</strong> — the recommended
+approach is to reference assets directly using <code class="docutils literal notranslate"><span class="pre">Path</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">icon_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s1">'icon.png'</span>
+<span class="n">icon</span> <span class="o">=</span> <span class="n">QIcon</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">icon_path</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>This keeps assets as ordinary files alongside your plugin source and avoids
+the need to run <code class="docutils literal notranslate"><span class="pre">rcc</span></code> at build time.</p>
+<p>If you prefer to use Qt’s resource system, compile your <code class="docutils literal notranslate"><span class="pre">.qrc</span></code> file using
+the <code class="docutils literal notranslate"><span class="pre">rcc</span></code> utility that comes with your Qt installation:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">rcc</span> <span class="o">-</span><span class="n">g</span> <span class="n">python</span> <span class="n">resources</span><span class="o">.</span><span class="n">qrc</span> <span class="o">-</span><span class="n">o</span> <span class="n">resources</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+</section>
+<section id="deploying">
+<span id="index-8"></span><span id="index-7"></span><h1>Deploying<a class="headerlink" href="#deploying" title="Link to this heading">¶</a></h1>
+<p>To deploy your new plugin during development, you have two choices:</p>
+<ol class="arabic simple">
+<li><p>Copy the entire plugin directory to your QGIS plugins directory</p></li>
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">QGIS_PLUGINPATH</span></code> environment variable to point to the directory
+where your development plugin(s) are located</p></li>
+</ol>
+<section id="the-copy-method">
+<span id="index-9"></span><h2>The Copy Method<a class="headerlink" href="#the-copy-method" title="Link to this heading">¶</a></h2>
+<p>To deploy in this fashion, simply copy your plugin directory to the location
+of your QGIS plugins. By platform, this location is found in your home directory under:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>Linux:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">.local/share/QGIS/QGIS4/profiles/default/python/plugins</span></code></p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Mac OS X:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">Library/Application</span> <span class="pre">Support/QGIS/QGIS4/profiles/default/python/plugins</span></code></p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Windows:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">AppData\Roaming\QGIS\QGIS4\profiles\default\python\plugins</span></code></p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>Since each plugin must be contained in its own subdirectory,
+make sure you copy the directory, not the files in
+the directory.</p>
+<p>Using <code class="docutils literal notranslate"><span class="pre">pb_tool</span></code> will automatically detect the proper location to place your plugin when you use:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pb_tool</span> <span class="n">deploy</span>
+</pre></div>
+</div>
+<p>If your operating system supports GNU make, you can use the deploy
+target of the Makefile in your plugin directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="n">deploy</span>
+</pre></div>
+</div>
+</section>
+<section id="the-environment-variable-method">
+<span id="index-11"></span><span id="index-10"></span><h2>The Environment Variable Method<a class="headerlink" href="#the-environment-variable-method" title="Link to this heading">¶</a></h2>
+<p>Using the <code class="docutils literal notranslate"><span class="pre">QGIS_PLUGINPATH</span></code> environment variable you can tell QGIS to look
+in an additional location for plugins. This can be handy for development,
+allowing you to test your plugin without copying it to
+<code class="docutils literal notranslate"><span class="pre">.local/share/QGIS/QGIS4/profiles/default/python/plugins</span></code>.</p>
+<p>To use this method, set the <code class="docutils literal notranslate"><span class="pre">QGIS_PLUGINPATH</span></code> environment variable to point
+to your development directory before starting QGIS. When QGIS starts up, all
+the directories in <code class="docutils literal notranslate"><span class="pre">QGIS_PLUGINPATH</span></code> will be searched and those
+containing valid plugins will be added to the Plugin Manager.</p>
+</section>
+</section>
+<section id="testing">
+<span id="index-13"></span><span id="index-12"></span><h1>Testing<a class="headerlink" href="#testing" title="Link to this heading">¶</a></h1>
+<p>With your new plugin deployed, start up QGIS, open the Plugin Manager, and
+enable it. Then click on the tool or the menu item for the plugin to run it.
+If all is well, you should see something similar to this:</p>
+<img alt="_images/plugin_test.png" class="align-center" src="_images/plugin_test.png" />
+<p>If the plugin throws an error, check the Python error dialog or the <em>Python
+Warning</em> tab of the Log Messages panel for the traceback.</p>
+<p>Once the generated plugin is working it’s your turn to customize the user
+interface and add the needed code to make it do something useful.</p>
+</section>
+<section id="running-the-unit-tests">
+<span id="index-16"></span><span id="index-15"></span><span id="index-14"></span><h1>Running the Unit Tests<a class="headerlink" href="#running-the-unit-tests" title="Link to this heading">¶</a></h1>
+<p>If you included the “Unit tests” component, your plugin ships with a
+<code class="docutils literal notranslate"><span class="pre">pytest</span></code>/<code class="docutils literal notranslate"><span class="pre">pytest-qgis</span></code> suite in the <code class="docutils literal notranslate"><span class="pre">test</span></code> directory. These tests
+import the real <code class="docutils literal notranslate"><span class="pre">qgis</span></code> Python bindings, so they need to run against a
+Python environment that can see your QGIS installation:</p>
+<ol class="arabic">
+<li><p>Create a virtual environment that inherits the system’s site-packages so
+it can see the <code class="docutils literal notranslate"><span class="pre">qgis</span></code> bindings:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python3</span> <span class="o">-</span><span class="n">m</span> <span class="n">venv</span> <span class="o">--</span><span class="n">system</span><span class="o">-</span><span class="n">site</span><span class="o">-</span><span class="n">packages</span> <span class="o">.</span><span class="n">venv</span>
+</pre></div>
+</div>
+<p>or with <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">uv</span> <span class="n">venv</span> <span class="o">--</span><span class="n">system</span><span class="o">-</span><span class="n">site</span><span class="o">-</span><span class="n">packages</span>
+</pre></div>
+</div>
+</li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">QGIS_PREFIX_PATH</span></code> so <code class="docutils literal notranslate"><span class="pre">pytest-qgis</span></code> can locate your QGIS
+installation:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>Linux:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">QGIS_PREFIX_PATH=/usr</span></code></p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Mac OS X (Homebrew):</dt><dd><p><code class="docutils literal notranslate"><span class="pre">export</span> <span class="pre">QGIS_PREFIX_PATH=/usr/local</span></code></p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Windows:</dt><dd><p>set it to your QGIS install directory before running pytest</p>
+</dd>
+</dl>
+</li>
+</ul>
+</li>
+<li><p>Install the test dependencies:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">r</span> <span class="n">requirements</span><span class="o">-</span><span class="n">dev</span><span class="o">.</span><span class="n">txt</span>
+</pre></div>
+</div>
+</li>
+<li><p>Run the suite from the plugin directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">pytest</span>
+</pre></div>
+</div>
+<p>or, if you generated a Makefile:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make</span> <span class="n">test</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Editors backed by Pyright/Pylance (VS Code) or PyCharm won’t resolve
+imports like <code class="docutils literal notranslate"><span class="pre">photo_linker.photo_linker_dialog</span></code> the same way pytest
+does, because they don’t add the plugin’s parent directory to the import
+path automatically:</p>
+<ul>
+<li><p>VS Code (Pylance): add the parent directory to
+<code class="docutils literal notranslate"><span class="pre">.vscode/settings.json</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">"python.analysis.extraPaths"</span><span class="p">:</span> <span class="p">[</span><span class="s2">".."</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>PyCharm: right-click the plugin’s parent directory in the project
+tree and choose <strong>Mark Directory as → Sources Root</strong>.</p></li>
+</ul>
+<p>Jedi-backed editors (e.g. jedi-language-server, python-lsp-server)
+resolve this automatically and don’t need either fix.</p>
+</div>
+</section>
+<section id="type-checking">
+<span id="index-18"></span><span id="index-17"></span><h1>Type Checking<a class="headerlink" href="#type-checking" title="Link to this heading">¶</a></h1>
+<p>The generated plugin code is fully type annotated, and every plugin comes
+with a <code class="docutils literal notranslate"><span class="pre">mypy.ini</span></code> that runs <a class="reference external" href="https://mypy-lang.org">mypy</a> in strict mode
+against your plugin code (the <code class="docutils literal notranslate"><span class="pre">help</span></code> and <code class="docutils literal notranslate"><span class="pre">test</span></code> directories are
+excluded). Type stubs for the <code class="docutils literal notranslate"><span class="pre">qgis</span></code> bindings come from the <code class="docutils literal notranslate"><span class="pre">qgis-stubs</span></code>
+package.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mypy</span></code> and <code class="docutils literal notranslate"><span class="pre">qgis-stubs</span></code> are included in <code class="docutils literal notranslate"><span class="pre">requirements-dev.txt</span></code>, so
+after installing the test dependencies run, from the plugin directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mypy</span>
+</pre></div>
+</div>
+<p>The generated <code class="docutils literal notranslate"><span class="pre">.pre-commit-config.yaml</span></code> also runs <code class="docutils literal notranslate"><span class="pre">mypy</span></code> on every commit
+once you have enabled it with <code class="docutils literal notranslate"><span class="pre">pre-commit</span> <span class="pre">install</span></code>.</p>
+</section>
+<section id="using-pb-tool">
+<span id="index-19"></span><h1>Using pb_tool<a class="headerlink" href="#using-pb-tool" title="Link to this heading">¶</a></h1>
+<p><em>pb_tool</em> is a Python command line tool for compiling and deploying QGIS plugins on Linux, Mac OS X, and Windows.</p>
+<section id="features">
+<h2>Features<a class="headerlink" href="#features" title="Link to this heading">¶</a></h2>
+<p><em>pb_tool</em> provides commands to aid in developing, testing, and deploying
+a QGIS Python Plugin:</p>
+<ul class="simple">
+<li><p>Compile resource and UI files</p></li>
+<li><p>Deploy to your plugins directory for testing in QGIS</p></li>
+<li><p>Create a zip file for upload to a repository</p></li>
+<li><p>Clean both compiled and deployed files</p></li>
+<li><p>Build and clean documentation</p></li>
+<li><p>Build translation files</p></li>
+<li><p>Works on Windows, OS X, and Linux</p></li>
+</ul>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
+<p>You can install the tool using pip:</p>
+<blockquote>
+<div><p>pip install pb_tool</p>
+</div></blockquote>
+<p>To upgrade to the latest version, use:</p>
+<blockquote>
+<div><p>pip install –upgrade pb_tool</p>
+</div></blockquote>
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<p><em>pb_tool</em> requires a configuration file in order to do anything. Plugin Builder creates a working configuration file for you. By default,
+<em>pb_tool</em> assumes a file name of pb_tool.cfg, although you can specify a
+different one using the <code class="docutils literal notranslate"><span class="pre">--config</span></code> options in most commands.</p>
+<p>To display the available commands, just enter <cite>pb_tool</cite> on the command line:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pb_tool
+Usage: pb_tool [OPTIONS] COMMAND [ARGS]...
+
+  Simple Python tool to compile and deploy a QGIS plugin. For help on a
+  command use --help after the command: pb_tool deploy --help.
+
+  pb_tool requires a configuration file (default: pb_tool.cfg) that declares
+  the files and resources used in your plugin. Plugin Builder creates
+  a config file when you generate a new plugin template.
+
+  See http://jonah-sullivan.github.io/plugin_build_tool for for an example config
+  file. You can also use the create command to generate a best-guess config
+  file for an existing project, then tweak as needed.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  clean       Remove compiled resource and ui files
+  clean_docs  Remove the built HTML help files from the...
+  compile     Compile the resource and ui files
+  create      Create a config file based on source files in...
+  dclean      Remove the deployed plugin from the...
+  deploy      Deploy the plugin to QGIS plugin directory...
+  doc         Build HTML version of the help files using...
+  list        List the contents of the configuration file
+  translate   Build translations using lrelease.
+  validate    Check the pb_tool.cfg file for mandatory...
+  version     Return the version of pb_tool and exit
+  zip         Package the plugin into a zip file suitable...
+</pre></div>
+</div>
+<p>For more information on using <em>pb_tool</em>, see:
+<a class="reference external" href="https://jonah-sullivan.github.io/plugin_build_tool">https://jonah-sullivan.github.io/plugin_build_tool</a></p>
+</section>
+</section>
+<section id="using-the-makefile">
+<h1>Using the Makefile<a class="headerlink" href="#using-the-makefile" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Makefile is provided for legacy compatibility. <code class="docutils literal notranslate"><span class="pre">pb_tool</span></code> is the
+recommended way to compile and deploy your plugin.</p>
+</div>
+<p>The Makefile can be used to compile and deploy your plugin on systems that
+support <a class="reference external" href="http://gnu.org/software/make">GNU make</a>.</p>
+</section>
+<section id="documenting-your-plugin">
+<h1>Documenting your Plugin<a class="headerlink" href="#documenting-your-plugin" title="Link to this heading">¶</a></h1>
+<p id="index-22"><span id="index-21"></span><span id="index-20"></span>Plugin Builder optionally creates a <a class="reference external" href="http://sphinx-doc.org">Sphinx</a> project for you in
+the <code class="docutils literal notranslate"><span class="pre">help</span></code> subdirectory of your plugin. To build the documentation you will
+need to install Sphinx using <a class="reference external" href="https://pypi.org/project/Sphinx/">pip</a>.
+Once installed, you can build the documentation using <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">doc</span></code>, or change
+to the <code class="docutils literal notranslate"><span class="pre">help</span></code> subdirectory and use <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">html</span></code> on Linux/macOS, or
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">make.py</span> <span class="pre">html</span></code> on Windows (or anywhere without GNU make installed).</p>
+<p>Sphinx supports building other formats, including latex, text, qthelp, and epub.</p>
+<p>Of course you need to actually <em>write</em> something to document your plugin by
+editing <code class="docutils literal notranslate"><span class="pre">help/source/index.rst</span></code>.</p>
+<p>Once your documentation is complete you can distribute it with your plugin,
+as well as publishing it on a website. <code class="docutils literal notranslate"><span class="pre">pb_tool</span> <span class="pre">deploy</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">deploy</span></code>
+copy the built HTML into a <code class="docutils literal notranslate"><span class="pre">help</span></code> folder in the deployed plugin.</p>
+<p>In a Processing provider plugin, the example algorithm’s <code class="docutils literal notranslate"><span class="pre">helpUrl()</span></code>
+already points at <code class="docutils literal notranslate"><span class="pre">help/index.html</span></code> in the deployed plugin, so its <strong>Help</strong>
+button opens your documentation once it is built and deployed.</p>
+<p>For dialog plugins, you can add a Help button to the button box group on the
+dialog and connect it to a method to show your help file in the user’s
+default web browser. See <code class="docutils literal notranslate"><span class="pre">show_help()</span></code> in Plugin Builder’s own
+<code class="docutils literal notranslate"><span class="pre">plugin_builder.py</span></code> for an example.</p>
+<p>For an example of writing your documentation using Sphinx, you can
+<a class="reference external" href="_sources/index.rst.txt">view</a> the source of this document.</p>
+</section>
+<section id="the-repository">
+<span id="index-24"></span><span id="index-23"></span><h1>The Repository<a class="headerlink" href="#the-repository" title="Link to this heading">¶</a></h1>
+<p>When your plugin is ready to be shared with the QGIS community, upload it to
+the QGIS plugin repository at <a class="reference external" href="http://plugins.qgis.org/plugins">http://plugins.qgis.org/plugins</a>. Make sure to
+package it properly in zip format and test the zip before adding it to the
+repository.</p>
+<p>When you add it to the repository, your plugin will show up in the Plugin
+Installer in QGIS, making it available for download and install by the
+community.</p>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="#">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">QGIS Plugin Builder</a></li>
+<li><a class="reference internal" href="#concepts">Concepts</a></li>
+<li><a class="reference internal" href="#running-plugin-builder">Running Plugin Builder</a><ul>
+<li><a class="reference internal" href="#plugin-name-and-required-information">Plugin name and required information</a></li>
+<li><a class="reference internal" href="#about">About</a></li>
+<li><a class="reference internal" href="#template-specific-parameters">Template specific parameters</a></li>
+<li><a class="reference internal" href="#additional-components">Additional components</a></li>
+<li><a class="reference internal" href="#publication-information">Publication information</a></li>
+<li><a class="reference internal" href="#ci-cd-configuration">CI/CD Configuration</a><ul>
+<li><a class="reference internal" href="#generated-files">Generated files</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#generating">Generating</a></li>
+<li><a class="reference internal" href="#results">Results</a></li>
+<li><a class="reference internal" href="#resource-files">Resource files</a></li>
+<li><a class="reference internal" href="#deploying">Deploying</a><ul>
+<li><a class="reference internal" href="#the-copy-method">The Copy Method</a></li>
+<li><a class="reference internal" href="#the-environment-variable-method">The Environment Variable Method</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#testing">Testing</a></li>
+<li><a class="reference internal" href="#running-the-unit-tests">Running the Unit Tests</a></li>
+<li><a class="reference internal" href="#type-checking">Type Checking</a></li>
+<li><a class="reference internal" href="#using-pb-tool">Using pb_tool</a><ul>
+<li><a class="reference internal" href="#features">Features</a></li>
+<li><a class="reference internal" href="#installation">Installation</a></li>
+<li><a class="reference internal" href="#usage">Usage</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#using-the-makefile">Using the Makefile</a></li>
+<li><a class="reference internal" href="#documenting-your-plugin">Documenting your Plugin</a></li>
+<li><a class="reference internal" href="#the-repository">The Repository</a></li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/index.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">QGIS Plugin Builder 3.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">QGIS Plugin Builder</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2011-2026, Gary Sherman, 2026 Jonah Sullivan.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </body>
+</html>
