@@ -27,7 +27,7 @@ Visualizes land-use categories across Balikpapan using OpenStreetMap land-use da
 
 # The files needed to run the plugin:
 
-1. download the zip file at 
+1. download the zip file at https://drive.google.com/file/d/1gTgCZHBFkLLGCOI9LCWzNKZh92LQvbEZ/view?usp=sharing
 
 2. open "Balikpapan urban expansion.gpkg"
 
