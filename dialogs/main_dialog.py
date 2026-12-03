@@ -4,7 +4,9 @@ from qgis.PyQt.QtWidgets import (
     QVBoxLayout,
     QLabel,
     QPushButton,
-    QHBoxLayout
+    QGroupBox,
+    QHBoxLayout,
+    QFrame
 )
 
 
@@ -14,33 +16,85 @@ class BalikpapanUrbanAnalysisDialog(QDialog):
         super().__init__(parent)
 
         self.setWindowTitle("Balikpapan Urban Analysis")
-        self.setMinimumWidth(400)
+        self.setMinimumWidth(450)
+        self.setMinimumHeight(300)
 
         # Main layout
-        layout = QVBoxLayout()
+        main_layout = QVBoxLayout()
 
+        # --------------------------------
         # Title
-        title = QLabel("Balikpapan Urban Analysis")
-        layout.addWidget(title)
+        # --------------------------------
 
-        # Description
+        title = QLabel("Balikpapan Urban Analysis")
+        title.setStyleSheet(
+            "font-size: 18px; font-weight: bold;"
+        )
+        main_layout.addWidget(title)
+
         description = QLabel(
-            "Urban expansion and infrastructure analysis "
-            "in Balikpapan, East Kalimantan."
+            "Spatial analysis of urban development "
+            "and infrastructure in Balikpapan, "
+            "East Kalimantan."
         )
         description.setWordWrap(True)
-        layout.addWidget(description)
+        main_layout.addWidget(description)
 
-        # Calculate button
+        # Separator
+        separator = QFrame()
+        separator.setFrameShape(QFrame.Shape.HLine)
+        separator.setFrameShadow(QFrame.Shadow.Sunken)
+        main_layout.addWidget(separator)
+
+        # --------------------------------
+        # Urban Expansion Detection
+        # --------------------------------
+
+        expansion_group = QGroupBox(
+            "Urban Expansion Detection"
+        )
+
+        expansion_layout = QVBoxLayout()
+
+        expansion_description = QLabel(
+            "Calculate changes in GHSL built-up surface "
+            "between 2000 and 2025."
+        )
+        expansion_description.setWordWrap(True)
+
+        expansion_layout.addWidget(expansion_description)
+
         self.calculate_button = QPushButton(
             "Calculate Urban Expansion"
         )
-        layout.addWidget(self.calculate_button)
 
+        expansion_layout.addWidget(self.calculate_button)
+
+        expansion_group.setLayout(expansion_layout)
+        main_layout.addWidget(expansion_group)
+
+        # --------------------------------
+        # Status information
+        # --------------------------------
+
+        self.status_label = QLabel(
+            "Ready to perform analysis."
+        )
+
+        main_layout.addWidget(self.status_label)
+
+        # --------------------------------
         # Close button
-        self.close_button = QPushButton("Close")
-        layout.addWidget(self.close_button)
+        # --------------------------------
 
+        button_layout = QHBoxLayout()
+        button_layout.addStretch()
+
+        self.close_button = QPushButton("Close")
         self.close_button.clicked.connect(self.reject)
 
-        self.setLayout(layout)
+        button_layout.addWidget(self.close_button)
+
+        main_layout.addLayout(button_layout)
+
+        self.setLayout(main_layout)
