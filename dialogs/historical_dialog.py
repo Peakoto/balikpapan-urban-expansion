@@ -1,5 +1,3 @@
-from qgis.gui import QgsMapLayerComboBox
-from qgis.core import Qgis
 from qgis.PyQt.QtCore import QRectF, Qt
 from qgis.PyQt.QtGui import QColor, QPainter
 from qgis.PyQt.QtWidgets import (
@@ -65,7 +63,7 @@ class BarChart(QWidget):
 
 class HistoricalDialog(QDialog):
 
-    HEADERS = ["Year", "Built-up (km²)", "Change (km²)", "Change (%)", "Share of area (%)"]
+    HEADERS = ["Year", "Built-up (km²)", "Change (km²)", "Change (%)"]
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -75,16 +73,6 @@ class HistoricalDialog(QDialog):
 
         layout = QVBoxLayout(self)
         layout.addWidget(QLabel("Built-up surface per GHSL epoch, 2000–2025."))
-
-        # Optional boundary
-        row = QHBoxLayout()
-        row.addWidget(QLabel("Boundary (optional):"))
-        self.boundary_combo = QgsMapLayerComboBox()
-        self.boundary_combo.setFilters(Qgis.LayerFilter.PolygonLayer)
-        self.boundary_combo.setAllowEmptyLayer(True)
-        self.boundary_combo.setCurrentIndex(0)
-        row.addWidget(self.boundary_combo, 1)
-        layout.addLayout(row)
 
         self.run_button = QPushButton("Run analysis")
         layout.addWidget(self.run_button)
@@ -117,7 +105,7 @@ class HistoricalDialog(QDialog):
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
             layers = find_ghsl_layers()
-            self.results = compute_historical(layers, self.boundary_combo.currentLayer())
+            self.results = compute_historical(layers)
         except Exception as e:
             QApplication.restoreOverrideCursor()
             QMessageBox.critical(self, "Historical analysis failed", str(e))
@@ -131,8 +119,12 @@ class HistoricalDialog(QDialog):
 
         self.table.setRowCount(len(self.results))
         for i, r in enumerate(self.results):
-            values = [str(r.year), fmt(r.builtup_km2), fmt(r.change_km2),
-                      fmt(r.change_pct, 1), fmt(r.share_pct, 1)]
+            values = [
+                str(r.year),
+                fmt(r.builtup_km2),
+                fmt(r.change_km2),
+                fmt(r.change_pct, 1)
+            ]
             for j, text in enumerate(values):
                 item = QTableWidgetItem(text)
                 if j:

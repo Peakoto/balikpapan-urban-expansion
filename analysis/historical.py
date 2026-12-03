@@ -1,12 +1,3 @@
-"""Historical built-up development (GHSL, 2000-2025).
-
-Pure analysis logic: no dialogs here. Reads the six layers
-GHSL_Balikpapan_<year> from the QGIS project, totals the built-up surface
-per year, and works out the change between epochs.
-
-GHSL built-up surface cells hold built-up area in m2, so summing cell
-values gives total built-up area regardless of the raster's cell size.
-"""
 import csv
 from dataclasses import dataclass
 from typing import Optional
