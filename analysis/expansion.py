@@ -12,13 +12,6 @@ def _entry(ref, layer):
 
 
 def calculate_expansion(raster_2000, raster_2025, output_path):
-    """Write (raster_2025 - raster_2000) to output_path and return the path.
-
-    The first argument is the earlier raster, the second the later one
-    (the names are historical; any two epochs work). The output uses the
-    later raster's extent, size and CRS, so it works whether the rasters are
-    in metres or degrees.
-    """
     for layer in (raster_2000, raster_2025):
         if layer is None or not layer.isValid():
             raise ValueError("Invalid input raster layer")

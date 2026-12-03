@@ -95,6 +95,59 @@ class BalikpapanUrbanAnalysisDialog(QDialog):
         main_layout.addWidget(expansion_group)
 
         # --------------------------------
+        # Infrastructure Display
+        # --------------------------------
+
+        # Infrastructure Distribution
+        infrastructure_group = QGroupBox("Infrastructure Distribution")
+        infrastructure_layout = QVBoxLayout()
+
+        infrastructure_description = QLabel(
+            "Display roads, railways, buildings, "
+            "transport infrastructure, and facilities."
+        )
+        infrastructure_description.setWordWrap(True)
+        infrastructure_layout.addWidget(infrastructure_description)
+
+        self.infrastructure_button = QPushButton(
+            "Show Infrastructure Distribution"
+        )
+        self.infrastructure_button.setAutoDefault(False)
+
+        infrastructure_layout.addWidget(self.infrastructure_button)
+
+        infrastructure_group.setLayout(infrastructure_layout)
+        main_layout.addWidget(infrastructure_group)
+
+
+        # --------------------------------
+        # Land-use Distribution
+        # --------------------------------
+
+        landuse_group = QGroupBox(
+            "Land-use Distribution"
+        )
+        landuse_layout = QVBoxLayout()
+
+        landuse_description = QLabel(
+            "Classify current land-use categories "
+            "and display their spatial distribution."
+        )
+        landuse_description.setWordWrap(True)
+        landuse_layout.addWidget(landuse_description)
+
+        self.landuse_button = QPushButton(
+            "Show Land-use Distribution"
+        )
+        self.landuse_button.setAutoDefault(False)
+
+        landuse_layout.addWidget(self.landuse_button)
+
+        landuse_group.setLayout(landuse_layout)
+        main_layout.addWidget(landuse_group)
+        
+
+        # --------------------------------
         # Status information
         # --------------------------------
 
@@ -118,3 +171,4 @@ class BalikpapanUrbanAnalysisDialog(QDialog):
         main_layout.addLayout(button_layout)
 
         self.setLayout(main_layout)
+    

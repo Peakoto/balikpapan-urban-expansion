@@ -46,6 +46,15 @@ from .dialogs.main_dialog import BalikpapanUrbanAnalysisDialog
 from .dialogs.historical_dialog import HistoricalDialog
 from .analysis.expansion import calculate_expansion
 
+from .analysis.infrastructure import show_infrastructure_layers
+
+from qgis.PyQt.QtWidgets import QMessageBox
+
+from .analysis.landuse import (
+    find_landuse_layer,
+    get_landuse_categories,
+    apply_landuse_style,
+)
 
 class BalikpapanUrbanAnalysis:
     """QGIS Plugin Implementation."""
@@ -149,6 +158,12 @@ class BalikpapanUrbanAnalysis:
             self.dlg.calculate_button.clicked.connect(
                 self.calculate_urban_expansion
             )
+            self.dlg.infrastructure_button.clicked.connect(
+                self.show_infrastructure
+            )
+            self.dlg.landuse_button.clicked.connect(
+                self.show_landuse_distribution
+            )
 
         self.dlg.show()
         self.dlg.raise_()
@@ -224,4 +239,111 @@ class BalikpapanUrbanAnalysis:
                 self.iface.mainWindow(),
                 "Processing Error",
                 str(e)
+            )
+
+
+    # ------------------------------------------------------------------
+    # 2. Urban expansion detection
+    # ------------------------------------------------------------------
+
+    def show_infrastructure(self):
+        from qgis.PyQt.QtWidgets import QMessageBox
+
+        try:
+            found, missing = show_infrastructure_layers()
+
+            if missing:
+                missing_text = "\n".join(
+                    f"- {name}" for name in missing
+                )
+
+                QMessageBox.warning(
+                    self.dlg,
+                    "Missing Infrastructure Layers",
+                    "Some infrastructure layers could not be found.\n\n"
+                    f"Missing layers:\n{missing_text}\n\n"
+                    "Please load these layers into QGIS first."
+                )
+
+            elif found:
+                self.dlg.status_label.setText(
+                    "Infrastructure layers are now visible."
+                )
+
+                QMessageBox.information(
+                    self.dlg,
+                    "Infrastructure Distribution",
+                    f"Successfully displayed {len(found)} "
+                    "infrastructure layers."
+                )
+
+        except Exception as e:
+            QMessageBox.critical(
+                self.dlg,
+                "Infrastructure Error",
+                str(e)
+            )
+
+    # ------------------------------------------------------------------
+    # 3. Show Landuse Distribution
+    # ------------------------------------------------------------------
+
+    def show_landuse_distribution(self):
+
+        try:
+            # Find the existing land-use layer
+            layer = find_landuse_layer()
+
+            # Count features in each category
+            categories = get_landuse_categories(layer)
+
+            if not categories:
+                QMessageBox.warning(
+                    self.dlg,
+                    "Land-use Distribution",
+                    "No land-use categories were found."
+                )
+                return
+
+            # Apply categorized styling
+            apply_landuse_style(layer, categories)
+
+            # Build category summary
+            total_features = sum(categories.values())
+
+            summary = ""
+
+            for category, count in categories.items():
+                percentage = (
+                    count / total_features * 100
+                    if total_features else 0
+                )
+
+                summary += (
+                    f"{category.replace('_', ' ').title()}: "
+                    f"{count:,} features ({percentage:.2f}%)\n"
+                )
+
+            summary += f"\nTotal features: {total_features:,}"
+
+            QMessageBox.information(
+                self.dlg,
+                "Land-use Distribution",
+                summary
+            )
+
+            self.dlg.status_label.setText(
+                "Land-use distribution displayed successfully."
+            )
+
+        except Exception as e:
+
+            QMessageBox.critical(
+                self.dlg,
+                "Land-use Distribution Error",
+                str(e)
+            )
+
+            self.dlg.status_label.setText(
+                "Land-use analysis failed."
             )
