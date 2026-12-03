@@ -1,97 +1,48 @@
-
-import processing
-import math
-
+"""Urban expansion detection: difference between two GHSL built-up rasters."""
+from qgis.analysis import QgsRasterCalculator, QgsRasterCalculatorEntry
 from qgis.core import QgsProject
 
 
-def calculate_expansion(
-    raster_2000,
-    raster_2025,
-    output_path
-):
+def _entry(ref, layer):
+    entry = QgsRasterCalculatorEntry()
+    entry.ref = ref
+    entry.raster = layer
+    entry.bandNumber = 1
+    return entry
+
+
+def calculate_expansion(raster_2000, raster_2025, output_path):
+    """Write (raster_2025 - raster_2000) to output_path and return the path.
+
+    The first argument is the earlier raster, the second the later one
+    (the names are historical; any two epochs work). The output uses the
+    later raster's extent, size and CRS, so it works whether the rasters are
+    in metres or degrees.
     """
-    Calculate urban expansion by subtracting the earlier
-    GHSL built-up surface from the later GHSL built-up surface.
+    for layer in (raster_2000, raster_2025):
+        if layer is None or not layer.isValid():
+            raise ValueError("Invalid input raster layer")
 
-    Parameters:
-        raster_2000: GHSL raster for the earlier year.
-        raster_2025: GHSL raster for the later year.
-        output_path: Destination path for the output GeoTIFF.
-
-    Returns:
-        Path to the generated raster.
-    """
-
-    # 1. Validate input raster layers
-    if not raster_2000.isValid():
-        raise ValueError("The 2000 raster layer is invalid.")
-
-    if not raster_2025.isValid():
-        raise ValueError("The 2025 raster layer is invalid.")
-
-    # 2. Check CRS compatibility
     if raster_2000.crs() != raster_2025.crs():
-        raise ValueError(
-            "Input rasters must use the same CRS."
-        )
+        raise ValueError("Input rasters must use the same CRS")
 
-    # 3. Check that both rasters have Band 1
-    if raster_2000.bandCount() < 1 or raster_2025.bandCount() < 1:
-        raise ValueError(
-            "Both input rasters must contain Band 1."
-        )
+    entries = [_entry("later@1", raster_2025), _entry("earlier@1", raster_2000)]
 
-    # 4. Check pixel size compatibility
-    pixel_x_2000 = abs(raster_2000.rasterUnitsPerPixelX())
-    pixel_y_2000 = abs(raster_2000.rasterUnitsPerPixelY())
-
-    pixel_x_2025 = abs(raster_2025.rasterUnitsPerPixelX())
-    pixel_y_2025 = abs(raster_2025.rasterUnitsPerPixelY())
-
-    if not (
-        math.isclose(pixel_x_2000, pixel_x_2025, rel_tol=1e-6)
-        and math.isclose(pixel_y_2000, pixel_y_2025, rel_tol=1e-6)
-        and math.isclose(pixel_x_2025, pixel_y_2025, rel_tol=1e-6)
-    ):
-        raise ValueError(
-            "Input rasters must have compatible square pixel sizes."
-        )
-
-    # 5. Check that the rasters overlap
-    if not raster_2000.extent().intersects(raster_2025.extent()):
-        raise ValueError(
-            "The input rasters do not overlap."
-        )
-
-    # 6. Create raster calculator expression
-    # Band 1 = built_surface
-
-    expression = (
-        f'"{raster_2025.name()}@1" - '
-        f'"{raster_2000.name()}@1"'
+    calc = QgsRasterCalculator(
+        '"later@1" - "earlier@1"',
+        output_path,
+        "GTiff",
+        raster_2025.extent(),
+        raster_2025.crs(),
+        raster_2025.width(),
+        raster_2025.height(),
+        entries,
+        QgsProject.instance().transformContext(),
     )
 
-    # 7. Execute raster calculation
-    result = processing.run(
-        "qgis:rastercalculator",
-        {
-            "EXPRESSION": expression,
-
-            "LAYERS": [
-                raster_2000,
-                raster_2025
-            ],
-
-            "CELLSIZE": pixel_x_2025,
-
-            "EXTENT": raster_2025.extent(),
-
-            "CRS": raster_2025.crs(),
-
-            "OUTPUT": output_path
-        }
-    )
-
-    # 8. Return generated raster path
-    return result["OUTPUT"]
+    status = calc.processCalculation()
+    if status != QgsRasterCalculator.Result.Success:
+        raise RuntimeError(
+            "Raster calculation failed: " + (calc.lastError() or f"code {status}")
+        )
+    return output_path
