@@ -1,4 +1,3 @@
-
 from qgis.PyQt.QtWidgets import (
     QDialog,
     QVBoxLayout,
@@ -47,13 +46,36 @@ class BalikpapanUrbanAnalysisDialog(QDialog):
         main_layout.addWidget(separator)
 
         # --------------------------------
+        # Historical Built-up Development
+        # --------------------------------
+
+        historical_group = QGroupBox(
+            "Historical Built-up Development"
+        )
+        historical_layout = QVBoxLayout()
+
+        historical_description = QLabel(
+            "Compare GHSL built-up surface from 2000 to 2025."
+        )
+        historical_description.setWordWrap(True)
+        historical_layout.addWidget(historical_description)
+
+        self.historical_button = QPushButton(
+            "Open Historical Built-up Development"
+        )
+        self.historical_button.setAutoDefault(False)
+        historical_layout.addWidget(self.historical_button)
+
+        historical_group.setLayout(historical_layout)
+        main_layout.addWidget(historical_group)
+
+        # --------------------------------
         # Urban Expansion Detection
         # --------------------------------
 
         expansion_group = QGroupBox(
             "Urban Expansion Detection"
         )
-
         expansion_layout = QVBoxLayout()
 
         expansion_description = QLabel(
@@ -61,13 +83,12 @@ class BalikpapanUrbanAnalysisDialog(QDialog):
             "between 2000 and 2025."
         )
         expansion_description.setWordWrap(True)
-
         expansion_layout.addWidget(expansion_description)
 
         self.calculate_button = QPushButton(
             "Calculate Urban Expansion"
         )
-
+        self.calculate_button.setAutoDefault(False)
         expansion_layout.addWidget(self.calculate_button)
 
         expansion_group.setLayout(expansion_layout)
@@ -80,7 +101,6 @@ class BalikpapanUrbanAnalysisDialog(QDialog):
         self.status_label = QLabel(
             "Ready to perform analysis."
         )
-
         main_layout.addWidget(self.status_label)
 
         # --------------------------------
@@ -91,8 +111,8 @@ class BalikpapanUrbanAnalysisDialog(QDialog):
         button_layout.addStretch()
 
         self.close_button = QPushButton("Close")
+        self.close_button.setAutoDefault(False)
         self.close_button.clicked.connect(self.reject)
-
         button_layout.addWidget(self.close_button)
 
         main_layout.addLayout(button_layout)
