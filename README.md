@@ -22,7 +22,6 @@ Gap is a weighted mix of distance to the nearest road, bus stop or terminal, and
 Priority = Demand × Gap, rescaled to 0–100.
 
 The output is a GeoTIFF on the same 100 m grid as GHSL, styled yellow (0) to dark red (100). Cells with no built-up, or inside protected areas or water, stay transparent.
-
 # How to setup the python codes:
 
 1. Open the active profile folder: In QGIS, click Settings > User Profiles > Open Active Profile Folder in the top menu bar.
