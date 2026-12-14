@@ -146,6 +146,24 @@ class BalikpapanUrbanAnalysisDialog(QDialog):
         landuse_group.setLayout(landuse_layout)
         main_layout.addWidget(landuse_group)
         
+        # --------------------------------
+        # Infrastructure Investment Priority
+        # --------------------------------
+        priority_group = QGroupBox("Infrastructure Investment Priority")
+        priority_layout = QVBoxLayout()
+
+        priority_description = QLabel(
+            "Rank areas for infrastructure investment (yellow = low, red = high)."
+        )
+        priority_description.setWordWrap(True)
+        priority_layout.addWidget(priority_description)
+
+        self.priority_button = QPushButton("Create Investment Priority Map")
+        self.priority_button.setAutoDefault(False)
+        priority_layout.addWidget(self.priority_button)
+
+        priority_group.setLayout(priority_layout)
+        main_layout.addWidget(priority_group)
 
         # --------------------------------
         # Status information
