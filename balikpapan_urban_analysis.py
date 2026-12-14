@@ -55,7 +55,7 @@ from .analysis.landuse import (
     get_landuse_categories,
     apply_landuse_style,
 )
-
+from .dialogs.priority_dialog import PriorityDialog
 class BalikpapanUrbanAnalysis:
     """QGIS Plugin Implementation."""
 
@@ -77,7 +77,7 @@ class BalikpapanUrbanAnalysis:
         # Dialogs are created lazily
         self.dlg: BalikpapanUrbanAnalysisDialog | None = None
         self.historical_dlg: HistoricalDialog | None = None
-
+        self.priority_dlg: PriorityDialog | None = None
     def tr(self, message: str) -> str:
         return QCoreApplication.translate('BalikpapanUrbanAnalysis', message)
 
@@ -135,13 +135,13 @@ class BalikpapanUrbanAnalysis:
         self.actions.clear()
 
         # Close any open dialogs so a reload starts clean
-        for dialog in (self.dlg, self.historical_dlg):
+        for dialog in (self.dlg, self.historical_dlg, self.priority_dlg):
             if dialog is not None:
                 dialog.close()
                 dialog.deleteLater()
         self.dlg = None
         self.historical_dlg = None
-
+        self.priority_dlg = None
     # ------------------------------------------------------------------
     # Main dialog
     # ------------------------------------------------------------------
@@ -163,6 +163,9 @@ class BalikpapanUrbanAnalysis:
             )
             self.dlg.landuse_button.clicked.connect(
                 self.show_landuse_distribution
+            )
+            self.dlg.priority_button.clicked.connect(     
+                self.open_priority
             )
 
         self.dlg.show()
@@ -347,3 +350,10 @@ class BalikpapanUrbanAnalysis:
             self.dlg.status_label.setText(
                 "Land-use analysis failed."
             )
+    def open_priority(self) -> None:
+        if self.priority_dlg is None:
+            self.priority_dlg = PriorityDialog(self.iface.mainWindow())
+        self.priority_dlg.show()
+        self.priority_dlg.raise_()
+        self.priority_dlg.activateWindow()
+
