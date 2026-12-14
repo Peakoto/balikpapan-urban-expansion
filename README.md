@@ -15,7 +15,13 @@ Displays the distribution of infrastructure across Balikpapan using OpenStreetMa
 4. Land-use Distribution
 Visualizes land-use categories across Balikpapan using OpenStreetMap land-use data. This helps users understand the distribution of different land-use types and examine how urban development is situated within the city's broader land-use pattern.
 
+Demand is a weighted mix of new built-up (growth between the two years), built-up density, and non-residential built-up. Your GHSL files have a second band, built_surface_nres, and the plugin uses it for the third factor.
 
+Gap is a weighted mix of distance to the nearest road, bus stop or terminal, and school, clinic or hospital, all from your OSM layers.
+
+Priority = Demand × Gap, rescaled to 0–100.
+
+The output is a GeoTIFF on the same 100 m grid as GHSL, styled yellow (0) to dark red (100). Cells with no built-up, or inside protected areas or water, stay transparent.
 # How to setup the python codes:
 
 1. Open the active profile folder: In QGIS, click Settings > User Profiles > Open Active Profile Folder in the top menu bar.
